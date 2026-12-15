@@ -9,3 +9,7 @@
 	path = Docs/Conventions
 	url = https://github.com/DrStevenWright/DevConventions.git
 	branch = main
+[submodule "Plugins/PICOOpenXR"]
+	path = Plugins/PICOOpenXR
+	url = https://github.com/DrStevenWright/PICOOpenXR.git
+	branch = drs
