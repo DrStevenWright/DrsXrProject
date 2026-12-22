@@ -23,6 +23,10 @@ In the editor: Tools > Session Frontend > Automation, filter on `Drs`. Or from t
 UnrealEditor-Cmd.exe <path>/DrsXrProject.uproject -ExecCmds="Automation RunTests Drs; Quit" -unattended -nullrhi -nosplash
 ```
 
+## Documentation
+
+See the [DrsXrFramework documentation](https://github.com/DrStevenWright/DrsXrFramework/blob/main/Docs/Documentation.md).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
