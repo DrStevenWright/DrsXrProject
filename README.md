@@ -15,6 +15,9 @@ powershell -ExecutionPolicy Bypass -File Plugins/DrsXrFramework/Tools/Bootstrap.
 
 Then open `DrsXrProject.uproject`.
 
+If you use Claude Code, it needs version 2.1.277 or later. Earlier versions don't load the project's guidance for AI
+assistants.
+
 ## Running the framework tests
 
 In the editor: Tools > Session Frontend > Automation, filter on `Drs`. Or from the command line:
