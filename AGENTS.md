@@ -9,7 +9,7 @@ DrsXrProject is a UE 5.8 project built on **DrsXrFramework**, an XR framework (M
 - `Plugins/MetaXR` is the private MetaXR fork, a submodule on its `drs` branch ([DrStevenWright/MetaXR](https://github.com/DrStevenWright/MetaXR)). Clones without access don't fetch it, and everything builds and runs without it. The `.uproject` lists `OculusXR` disabled by default (enable it there or in the editor's Plugins window) and `Optional`, so an enabled entry is skipped when the fork is missing. It is integrated with DrsXrFramework's XR arbiter, so its modules load only when the arbiter picks Meta. DrsXrFramework must never depend on it.
 - `Plugins/PICOOpenXR` is the private PICO OpenXR fork, a submodule on its `drs` branch ([DrStevenWright/PICOOpenXR](https://github.com/DrStevenWright/PICOOpenXR)). Like MetaXR, clones without access don't fetch it, and the `.uproject` lists `PICOOpenXR` disabled by default and `Optional`. It is integrated with the XR arbiter, so its modules load only when the arbiter picks Pico. DrsXrFramework must never depend on it. How the fork is kept is in [`Plugins/PICOOpenXR/README.md`](Plugins/PICOOpenXR/README.md).
 - The project enables only `DrsCore`, which enables the rest of the framework through its `.uplugin`.
-- `Config/DefaultEngine.ini` sets `/DrsCore/BP_DrsGameMode` as the global game mode and `/DrsCore/BP_DrsGameInstance` as the game instance, and holds the XR rendering and Android/Quest packaging settings, with `Config/Android/AndroidEngine.ini`. Those follow `Plugins/DrsXrFramework/Docs/ProjectSettings.md`, which says which ones the framework needs; only the package and display names are this project's own.
+- `Config/DefaultEngine.ini` sets `/DrsCore/BP_DrsGameMode` as the global game mode and `/DrsCore/BP_DrsGameInstance` as the game instance, and holds the XR rendering and Android/Quest packaging settings, with `Config/Android/AndroidEngine.ini`. Comments there say which ones the framework depends on, and why; keep them when you change a setting. Only the package and display names are this project's own.
 
 ## Commands
 
@@ -25,7 +25,7 @@ To rebuild without regenerating project files:
 & "<EngineDir>\Engine\Build\BatchFiles\Build.bat" DrsXrProjectEditor Win64 Development -Project="<root>\DrsXrProject.uproject" -WaitMutex
 ```
 
-The framework's check commands are under Commands in `Plugins/DrsXrFramework/AGENTS.md`, and its test command is in `Plugins/DrsXrFramework/Docs/Testing.md`; use `DrsXrProject.uproject` as the host, and run the checks inside `Plugins/DrsXrFramework`.
+The framework's check commands are under Commands in `Plugins/DrsXrFramework/AGENTS.md`, and its test command is in `Plugins/DrsXrFramework/ProjectRules/Testing.md`; use `DrsXrProject.uproject` as the host, and run the checks inside `Plugins/DrsXrFramework`.
 
 ## Conventions
 
@@ -33,7 +33,7 @@ The shared conventions are [DevConventions](https://github.com/DrStevenWright/De
 
 - **Code style:** [`Conventions/UnrealCpp.md`](Conventions/UnrealCpp.md). In short: Epic's standard with the `Drs` prefix, except that arguments and locals are camelCase with no `b`, and every code file starts with the MIT copyright line.
 - **Assets:** [`Conventions/UnrealAssets.md`](Conventions/UnrealAssets.md). In short: Epic's type prefixes (`BP_`, `M_`, `T_`), no `Drs` in an asset name, except a Blueprint named for its parent class (`BP_DrsPawn` for `ADrsPawn`).
-- **Git:** [`Docs/GitWorkflow.md`](Docs/GitWorkflow.md), which builds on [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits (`feat(core): summary`), no breaking-change markers while the framework's major version is 0, no AI attribution, squash merges. Framework changes go in the submodule first, with their own PR; the pointer here moves only after that PR merges, to its squash commit on DrsXrFramework `main`.
+- **Git:** [`ProjectRules/GitWorkflow.md`](ProjectRules/GitWorkflow.md), which builds on [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits (`feat(core): summary`), no breaking-change markers while the framework's major version is 0, no AI attribution, squash merges. Framework changes go in the submodule first, with their own PR; the pointer here moves only after that PR merges, to its squash commit on DrsXrFramework `main`.
 
 ## The MetaXR fork
 
