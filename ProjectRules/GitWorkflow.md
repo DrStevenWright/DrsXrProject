@@ -27,7 +27,7 @@ DrsXrProject follows [`Conventions/GitWorkflow.md`](../Conventions/GitWorkflow.m
 
 ## Breaking changes
 
-- The project follows DrsXrFramework's version (see `Plugins/DrsXrFramework/Docs/GitWorkflow.md`).
+- The project follows DrsXrFramework's version (see `Plugins/DrsXrFramework/ProjectRules/GitWorkflow.md`).
 
 ## Merging
 
